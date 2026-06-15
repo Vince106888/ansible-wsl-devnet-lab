@@ -1,0 +1,25 @@
+---
+all:
+  children:
+    iosxe_netconf:
+      hosts:
+        sandbox_iosxe_netconf:
+          ansible_host: "{{ lookup('env', 'IOSXE_HOST') }}"
+          ansible_port: 830
+          ansible_user: "{{ lookup('env', 'IOSXE_USER') }}"
+          ansible_password: "{{ lookup('env', 'IOSXE_PASSWORD') }}"
+          ansible_connection: ansible.netcommon.netconf
+          ansible_network_os: cisco.ios.ios
+          ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
+    iosxe_restconf:
+      hosts:
+        sandbox_iosxe_restconf:
+          ansible_host: "{{ lookup('env', 'IOSXE_HOST') }}"
+          ansible_user: "{{ lookup('env', 'IOSXE_USER') }}"
+          ansible_password: "{{ lookup('env', 'IOSXE_PASSWORD') }}"
+          ansible_connection: ansible.netcommon.httpapi
+          ansible_network_os: ansible.netcommon.restconf
+          ansible_httpapi_use_ssl: true
+          ansible_httpapi_validate_certs: false
+          ansible_httpapi_port: 443
+

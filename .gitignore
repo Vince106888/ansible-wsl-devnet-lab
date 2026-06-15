@@ -1,0 +1,23 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.retry
+backups/*.cfg
+submissions/
+
+# Keep only non-secret generated deliverables required by the lab.
+outputs/*
+!outputs/.gitkeep
+!outputs/sandbox_iosxe_facts.json
+!outputs/sandbox_iosxe_interfaces_gathered.json
+
+rendered/*
+!rendered/.gitkeep
+!rendered/sandbox_iosxe_loopbacks.cfg
+!rendered/sandbox_iosxe_management_services.cfg
+
+reports/*
+!reports/.gitkeep
+!reports/sandbox_iosxe_report.md

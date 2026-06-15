@@ -1,0 +1,14 @@
+---
+all:
+  children:
+    iosxe:
+      hosts:
+        sandbox_iosxe:
+          ansible_host: "{{ lookup('env', 'IOSXE_HOST') | default('sandbox-iosxe-latest-1.cisco.com', true) }}"
+          ansible_port: 22
+          ansible_user: "{{ lookup('env', 'IOSXE_USER') | default('admin', true) }}"
+          ansible_password: "{{ lookup('env', 'IOSXE_PASSWORD') | default('C1sco12345', true) }}"
+          ansible_become_password: "{{ lookup('env', 'IOSXE_ENABLE_PASSWORD') | default('C1sco12345', true) }}"
+          device_role: devnet_sandbox
+          site: cisco_devnet
+

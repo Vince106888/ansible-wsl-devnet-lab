@@ -1,0 +1,23 @@
+---
+- name: Backup running configuration from IOS XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Ensure backup directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../backups"
+        state: directory
+      delegate_to: localhost
+
+    - name: Backup running configuration using ios_config
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}_running.cfg"
+      register: backup_result
+
+    - name: Show backup location
+      ansible.builtin.debug:
+        var: backup_result.backup_path
+

@@ -1,0 +1,49 @@
+[
+    {
+        "enabled": true,
+        "name": "GigabitEthernet1"
+    },
+    {
+        "description": "jayone was here",
+        "enabled": true,
+        "name": "GigabitEthernet2"
+    },
+    {
+        "enabled": false,
+        "name": "GigabitEthernet3"
+    },
+    {
+        "description": "Created via RESTCONF",
+        "enabled": true,
+        "name": "Loopback100"
+    },
+    {
+        "description": "configured using python",
+        "enabled": true,
+        "name": "Loopback101"
+    },
+    {
+        "enabled": true,
+        "name": "Loopback102"
+    },
+    {
+        "description": "Configured via RESTCONF and OpenConfig models",
+        "enabled": true,
+        "name": "Loopback103"
+    },
+    {
+        "description": "Created via RESTCONF",
+        "enabled": true,
+        "name": "Loopback200"
+    },
+    {
+        "description": "Interfaz creada desde Python - Erick Moreira",
+        "enabled": true,
+        "name": "Loopback2026"
+    },
+    {
+        "description": "'Help I need to lern more But Ican't Understarnd'",
+        "enabled": true,
+        "name": "Loopback99"
+    }
+]

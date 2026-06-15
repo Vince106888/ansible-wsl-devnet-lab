@@ -1,0 +1,26 @@
+---
+- name: Gather interface state as structured data
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Gather IOS interface resource state
+      cisco.ios.ios_interfaces:
+        state: gathered
+      register: gathered_interfaces
+
+    - name: Ensure output directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../outputs"
+        state: directory
+      delegate_to: localhost
+
+    - name: Save gathered interface data as JSON
+      ansible.builtin.copy:
+        content: "{{ gathered_interfaces.gathered | to_nice_json }}\n"
+        dest: "{{ playbook_dir }}/../outputs/{{ inventory_hostname }}_interfaces_gathered.json"
+      delegate_to: localhost
+
+    - name: Print first few gathered interface records
+      ansible.builtin.debug:
+        msg: "{{ gathered_interfaces.gathered[:5] }}"
+

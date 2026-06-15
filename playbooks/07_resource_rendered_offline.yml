@@ -1,0 +1,19 @@
+---
+- name: Render interface commands from structured data without touching the device
+  hosts: iosxe
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Render IOS interface configuration from data model
+      cisco.ios.ios_interfaces:
+        config:
+          - name: Loopback150
+            description: CNS4107 resource module rendered example
+            enabled: true
+        state: rendered
+      register: rendered_interfaces
+
+    - name: Print rendered CLI commands
+      ansible.builtin.debug:
+        var: rendered_interfaces.rendered
+

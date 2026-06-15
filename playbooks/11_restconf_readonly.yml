@@ -1,0 +1,27 @@
+---
+- name: Read IOS XE data through RESTCONF
+  hosts: iosxe_restconf
+  gather_facts: false
+  tasks:
+    - name: Ensure output directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../outputs"
+        state: directory
+      delegate_to: localhost
+
+    - name: Get RESTCONF YANG library
+      ansible.netcommon.restconf_get:
+        path: /data/ietf-yang-library:yang-library
+        output: json
+      register: yang_library
+
+    - name: Save RESTCONF YANG library response
+      ansible.builtin.copy:
+        content: "{{ yang_library.response | to_nice_json }}\n"
+        dest: "{{ playbook_dir }}/../outputs/restconf_yang_library.json"
+      delegate_to: localhost
+
+    - name: Show where RESTCONF output was saved
+      ansible.builtin.debug:
+        msg: outputs/restconf_yang_library.json
+

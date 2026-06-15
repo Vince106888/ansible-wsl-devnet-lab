@@ -1,0 +1,28 @@
+---
+- name: Dry-run rendered loopback configuration against IOS XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Ensure rendered directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../rendered"
+        state: directory
+      delegate_to: localhost
+
+    - name: Ensure rendered config exists
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/loopbacks.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_loopbacks.cfg"
+      delegate_to: localhost
+
+    - name: Load rendered config in check mode when playbook is run with --check
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_loopbacks.cfg"
+        match: line
+        save_when: never
+      register: config_result
+
+    - name: Show Ansible result summary
+      ansible.builtin.debug:
+        var: config_result
+

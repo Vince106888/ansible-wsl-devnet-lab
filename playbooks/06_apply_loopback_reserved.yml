@@ -1,0 +1,34 @@
+---
+- name: Apply loopback configuration only in approved reserved lab
+  hosts: iosxe
+  gather_facts: false
+  pre_tasks:
+    - name: Refuse to change public sandbox unless explicitly enabled
+      ansible.builtin.fail:
+        msg: "lab_allow_changes is false. Use -e lab_allow_changes=true only in an approved reserved lab."
+      when: not lab_allow_changes | bool
+
+  tasks:
+    - name: Render loopback config locally
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/loopbacks.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_loopbacks.cfg"
+      delegate_to: localhost
+
+    - name: Apply loopback configuration
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_loopbacks.cfg"
+        match: line
+        save_when: never
+      register: apply_result
+
+    - name: Verify loopback appears in brief output
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief | include Loopback150
+      register: verify_result
+
+    - name: Show verification output
+      ansible.builtin.debug:
+        var: verify_result.stdout_lines
+

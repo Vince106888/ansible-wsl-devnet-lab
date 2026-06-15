@@ -1,0 +1,27 @@
+---
+- name: Render IOS XE configuration locally from Jinja2 templates
+  hosts: iosxe
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Ensure rendered directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../rendered"
+        state: directory
+
+    - name: Render loopback configuration locally
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/loopbacks.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_loopbacks.cfg"
+
+    - name: Render management services configuration locally
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/management_services.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_management_services.cfg"
+
+    - name: Show rendered files
+      ansible.builtin.debug:
+        msg:
+          - "rendered/{{ inventory_hostname }}_loopbacks.cfg"
+          - "rendered/{{ inventory_hostname }}_management_services.cfg"
+

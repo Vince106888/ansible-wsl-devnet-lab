@@ -1,0 +1,31 @@
+---
+- name: Read IOS XE data through NETCONF
+  hosts: iosxe_netconf
+  gather_facts: false
+  tasks:
+    - name: Ensure output directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../outputs"
+        state: directory
+      delegate_to: localhost
+
+    - name: Get hostname from Cisco IOS XE native YANG model
+      ansible.netcommon.netconf_get:
+        source: running
+        display: pretty
+        filter: |
+          <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+            <hostname/>
+          </native>
+      register: hostname_netconf
+
+    - name: Save NETCONF hostname response
+      ansible.builtin.copy:
+        content: "{{ hostname_netconf.output }}\n"
+        dest: "{{ playbook_dir }}/../outputs/netconf_hostname.xml"
+      delegate_to: localhost
+
+    - name: Show where NETCONF output was saved
+      ansible.builtin.debug:
+        msg: outputs/netconf_hostname.xml
+

@@ -1,0 +1,20 @@
+---
+- name: Generate local Markdown report from inventory and variables
+  hosts: iosxe
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Ensure reports directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../reports"
+        state: directory
+
+    - name: Render Markdown device report
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/device_report.md.j2"
+        dest: "{{ playbook_dir }}/../reports/{{ inventory_hostname }}_report.md"
+
+    - name: Show report file path
+      ansible.builtin.debug:
+        msg: "reports/{{ inventory_hostname }}_report.md"
+
